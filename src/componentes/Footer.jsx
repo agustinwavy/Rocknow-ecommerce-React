@@ -4,19 +4,16 @@ function Footer() {
             id:1,
             nombre:"Rosnow Yagus",
             puesto:"CEO",
-            foto:'https://lh3.googleusercontent.com/a/ACg8ocKWREW4ST0zH4y6yTrKQKnmIQbb7zy-S98STecpwPx9RpgUblN5=s60-c'
         },
         {
             id:2,
             nombre:"Carolina Soleno",
             puesto:"Desarroladora Backend",
-            foto:'https://w7.pngwing.com/pngs/141/816/png-transparent-windows-live-messenger-msn-messenger-microsoft-microsoft-purple-violet-computer-program-thumbnail.png'
         },
         {
             id:3,
             nombre:"Delfina Cuti",
             puesto:"Desarrolladora Web",
-            foto:'https://i.pravatar.cc/150?img=9'
         }
     ];
 
@@ -24,14 +21,14 @@ function Footer() {
         <footer style={{
         backgroundColor: '#161616',
         color: '#F5F5F7',
-        padding: '40px 20px 20px',
+        padding: '20px 20px 20px',
         borderTop: '1px solid #C86414',
         marginTop: '60px',
         textAlign: 'center'
         }}>
         <div id="equipo" style={{ maxWidth: '1200px', margin: '0 auto' }}>
             
-            <div style={{ marginBottom: '32px' }}>
+            <div style={{ marginBottom: '22px' }}>
             <h3 style={{ color: '#C86414', fontSize: '1.3rem', marginBottom: '8px', fontWeight: '600' }}>
                 Rocknow Guitarras
             </h3>
@@ -60,18 +57,6 @@ function Footer() {
                 width: '180px',
                 textAlign: 'center'
                 }}>
-                <img 
-                    src={persona.foto} 
-                    alt={persona.nombre} 
-                    style={{ 
-                    width: '60px', 
-                    height: '60px', 
-                    borderRadius: '50%', 
-                    marginBottom: '10px',
-                    border: '2px solid #C86414',
-                    objetcFit: 'cover'
-                    }} 
-                />
                 <h5 style={{ margin: '4px 0', fontSize: '0.95rem', fontWeight: '600', color: '#F5F5F7' }}>
                     {persona.nombre}
                 </h5>
