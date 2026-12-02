@@ -1,16 +1,27 @@
-# React + Vite
+#  Rocknow — E-Commerce de Guitarras
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web e-commerce desarrollada en **React + Vite** con backend en **Firebase (Authentication + Cloud Firestore)** y despliegue continuo en **Netlify**.
 
-Currently, two official plugins are available:
+ **Demo en vivo:** [https://rocknow.netlify.app](https://rocknow.netlify.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Funcionalidades principales
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Catálogo dinámico:** Listado de productos con filtrado por ofertas, vista de detalle individual (`/productos/:id`) e indicador de stock en tiempo real.
+- **Carrito de compras persistente:** Gestión global de estado mediante Context API (`CarritoContext`), cálculo de subtotales y aplicación de cupones de descuento validados contra Firestore.
+- **Autenticación y roles:** Registro e inicio de sesión con Firebase Authentication (`AuthContext`). Rutas protegidas (`ProtectedRoute`) para finalizar compras y acceso restringido al panel de administración.
+- **Procesamiento de órdenes y control de stock:** Registro de pedidos en la colección `ordenes` y descuento automático de unidades disponibles en `productos`.
+- **Panel de Administración (`/admin`):**
+  - Alta, edición y baja (CRUD) de productos y ofertas.
+  - Creación y eliminación de cupones de descuento.
+  - Visualización y gestión de órdenes de compra recibidas.
+- **Seguridad en base de datos:** Reglas de Firestore configuradas para restringir escrituras administrativas y validar actualizaciones de stock.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tecnologías utilizadas
+
+- **Frontend:** React, React Router DOM, CSS 
+- **Backend as a Service:** Firebase Authentication, Cloud Firestore
+- **Bundler y Deploy:** Vite, GitHub, Netlify
