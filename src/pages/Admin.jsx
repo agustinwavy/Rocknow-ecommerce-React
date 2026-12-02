@@ -5,8 +5,8 @@ import { useAuth } from '../context/AuthContext';
 
 function Admin() {
   const { logout, usuario } = useAuth();
+  const [ordenes, setOrdenes] = useState([]); 
 
-  // Estados de Productos
   const [productos, setProductos] = useState([]);
   const [editandoId, setEditandoId] = useState(null);
   const [nombre, setNombre] = useState('');
@@ -16,7 +16,6 @@ function Admin() {
   const [oferta, setOferta] = useState(false);
   const [errorProd, setErrorProd] = useState('');
 
-  // Estados de Cupones
   const [cupones, setCupones] = useState([]);
   const [codigoCupon, setCodigoCupon] = useState('');
   const [descuentoCupon, setDescuentoCupon] = useState('');
@@ -28,7 +27,15 @@ function Admin() {
 
     const snapCup = await getDocs(collection(db, 'cupones'));
     setCupones(snapCup.docs.map((d) => ({ id: d.id, ...d.data() })));
+
+    const snapOrd = await getDocs(collection(db, 'ordenes'));
+    setOrdenes(snapOrd.docs.map((d) => ({ id: d.id, ...d.data() })));
   };
+
+  const eliminarOrden = async (id) => {
+    await deleteDoc(doc(db, 'ordenes', id));
+    cargarDatos();
+  }
 
   useEffect(() => {
     cargarDatos();
@@ -212,6 +219,62 @@ function Admin() {
           ))}
         </div>
       </div>
+
+      <h3 style={{ marginTop: '40px', marginBottom: '16px' }}>Órdenes recibidas ({ordenes.length})</h3>
+      {ordenes.length === 0 ? (
+        <p style={{ color: '#aaa' }}>Todavía no hay compras registradas.</p>
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          {ordenes.map((ord) => (
+            <div
+              key={ord.id}
+              style={{
+                backgroundColor: '#1a1a1a',
+                padding: '16px',
+                borderRadius: '10px',
+                border: '1px solid #2d2d2d',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '16px'
+              }}
+            >
+              <div>
+                <p style={{ margin: '0 0 4px 0', fontWeight: 'bold', color: '#C86414' }}>
+                  {ord.cliente} — {ord.fecha}
+                </p>
+                <ul style={{ margin: '6px 0', paddingLeft: '18px', color: '#ddd' }}>
+                  {ord.items?.map((it, idx) => (
+                    <li key={idx}>
+                      {it.nombre} (x{it.cantidad}) — ARS ${Number(it.precio * it.cantidad).toLocaleString('es-AR')}
+                    </li>
+                  ))}
+                </ul>
+                <p style={{ margin: '6px 0 0 0', fontWeight: 'bold' }}>
+                  Total abonado: ARS ${Number(ord.total || 0).toLocaleString('es-AR')}
+                  {ord.descuentoAplicado > 0 && ` (${ord.descuentoAplicado}% OFF aplicado)`}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => eliminarOrden(ord.id)}
+                style={{
+                  backgroundColor: '#a32626',
+                  color: '#fff',
+                  border: 'none',
+                  padding: '8px 14px',
+                  borderRadius: '6px',
+                  cursor: 'pointer',
+                  fontWeight: 'bold'
+                }}
+              >
+                Eliminar
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

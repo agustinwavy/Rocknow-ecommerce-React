@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { collection, getDocs, query, where } from 'firebase/firestore';
+import { collection, getDocs, query, where, addDoc, doc, updateDoc } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import { useCarrito } from '../context/CarritoContext';
+import { useAuth } from '../context/AuthContext';
 
 function Carrito() {
   const { carrito, eliminarProducto, vaciarCarrito, precioTotal } = useCarrito();
@@ -10,6 +11,7 @@ function Carrito() {
   const [descuento, setDescuento] = useState(0);
   const [mensajeCupon, setMensajeCupon] = useState('');
   const [compraRealizada, setCompraRealizada] = useState(false);
+  const { usuario } = useAuth();
 
   const aplicarCupon = async (e) => {
     e.preventDefault();
@@ -39,11 +41,37 @@ function Carrito() {
 
   const totalConDescuento = precioTotal - (precioTotal * descuento) / 100;
 
-  const finalizarCompra = () => {
-    vaciarCarrito();
-    setDescuento(0);
-    setCodigoInput('');
-    setCompraRealizada(true);
+  const finalizarCompra = async () => {
+    try {
+      const nuevaOrden = {
+        cliente: usuario?.email || 'Sin email',
+        items: carrito.map((item) => ({
+          id: item.id,
+          nombre: item.nombre,
+          precio: item.precio,
+          cantidad: item.cantidad
+        })),
+        subtotal: precioTotal,
+        descuentoAplicado: descuento,
+        total: totalConDescuento,
+        fecha: new Date().toLocaleString('es-AR')
+      };
+
+      await addDoc(collection(db, 'ordenes'), nuevaOrden);
+
+      for (const item of carrito) {
+        await updateDoc(doc(db, 'productos', item.id), {
+          stock: Math.max(0, item.stock - item.cantidad)
+        });
+      }
+
+      vaciarCarrito();
+      setDescuento(0);
+      setCodigoInput('');
+      setCompraRealizada(true);
+    } catch (err) {
+      console.error('Error al registrar la orden:', err);
+    }
   };
 
   if (compraRealizada) {
